@@ -12,8 +12,10 @@ Free. Works offline. Your résumé stays on your computer.
 
 ## 1. Install it (one time, ~2 minutes)
 
-1. **Unzip** the file you got (`job-triage-v0.2.0.zip`). Keep the folder
-   somewhere safe — don't delete it, Chrome runs it from there.
+1. **Download** the latest `job-triage-vX.X.X.zip` from the
+   [**Releases**](https://github.com/raphaelmercado-coder/job-triage-extension/releases/latest)
+   page, then **unzip** it. Keep the folder somewhere safe — don't delete it,
+   Chrome runs it from there.
 2. In Chrome, type **`chrome://extensions`** in the address bar and press Enter.
 3. Turn on **Developer mode** — the switch in the **top-right** corner.
 4. Click **Load unpacked** (top-left) and pick the **`job-triage`** folder you
@@ -104,3 +106,7 @@ flowchart TD
 - **"No response from the background worker"** → reload the extension at
   `chrome://extensions` (the ↻ icon) and try again.
 - **A draft times out** → switch to a faster model (a `-haiku`/`-mini` one).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
