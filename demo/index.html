@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Triage — live demo</title>
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <h1>Job Triage <span class="tag">live demo</span></h1>
+      <p class="sub">
+        The real keyword-judging engine, running in your browser — the same code that
+        ships in the extension. Pick a sample or edit anything, then judge.
+      </p>
+    </header>
+
+    <div class="samples">
+      <span class="samples-label">Try a sample:</span>
+      <button class="chip-btn" data-sample="fit">Strong fit</button>
+      <button class="chip-btn" data-sample="stretch">A stretch</button>
+      <button class="chip-btn" data-sample="scam">Scam post</button>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Candidate</h2>
+        <label for="skills">Skills <span class="hint">comma-separated</span></label>
+        <input id="skills" type="text" />
+        <label for="tools">Tools <span class="hint">comma-separated</span></label>
+        <input id="tools" type="text" />
+        <label for="years">Years of experience</label>
+        <input id="years" type="number" min="0" max="60" style="max-width:140px" />
+
+        <h2 style="margin-top:18px">Job posting</h2>
+        <label for="job">Paste or edit the job text</label>
+        <textarea id="job" rows="9"></textarea>
+
+        <button id="judge" class="primary">Judge this job</button>
+      </section>
+
+      <section class="panel out">
+        <h2>Verdict</h2>
+        <div id="verdict"><p class="muted">Pick a sample or hit “Judge this job”.</p></div>
+
+        <details class="ai">
+          <summary>What the AI tier adds <span class="hint">(sample)</span></summary>
+          <p class="muted small">
+            With your own API key, the extension judges against your full résumé and
+            drafts an application. Example output for a “strong fit” role:
+          </p>
+          <div class="ai-card">
+            <div class="ai-card-head">Cover letter — sample</div>
+            <div id="ai-sample" class="output-text"></div>
+          </div>
+          <p class="muted small">Generated live in the extension. Shown here as a fixed sample.</p>
+        </details>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <span>Runs offline. Free tier needs no key. Scam posts are force-flagged SKIP.</span>
+      <span>
+        <a href="https://github.com/raphaelmercado-coder/job-triage-extension" target="_blank" rel="noopener">Code</a>
+        ·
+        <a href="https://github.com/raphaelmercado-coder/job-triage-extension/releases/latest" target="_blank" rel="noopener">Install</a>
+      </span>
+    </footer>
+  </main>
+
+  <script type="module" src="demo.js"></script>
+</body>
+</html>
