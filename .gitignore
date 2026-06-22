@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Build artifacts (regenerate with ./package.sh)
+build/
+*.zip
+
+# Local secrets / env
+.env
+.env.*
+
+# Node (if ever added)
+node_modules/

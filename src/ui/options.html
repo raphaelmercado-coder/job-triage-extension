@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Triage — Settings</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { max-width: 640px; margin: 0 auto; padding: 24px 20px 48px; }
+    .stack > * + * { margin-top: 18px; }
+    .field + .field { margin-top: 14px; }
+    .save-bar { position: sticky; bottom: 0; padding-top: 12px; background: linear-gradient(transparent, var(--bg) 40%); }
+    fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 0; }
+    fieldset legend { color: var(--muted); font-size: 12px; padding: 0 6px; }
+    .radio-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .radio-row label { display: flex; gap: 6px; align-items: center; margin: 0; color: var(--text); }
+    #key-block { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Job Triage</h1>
+  <p class="muted small">Your profile drives the keyword judge. Settings configure the optional LLM judge.</p>
+
+  <div class="stack">
+    <!-- Profile -->
+    <section class="panel">
+      <h2>Your profile</h2>
+      <p class="muted small" style="margin-top:0;">On the LLM tier these auto-fill from your résumé — edit anytime.</p>
+
+      <div class="field">
+        <label for="roles-input">Roles held / target titles</label>
+        <div id="roles-tags" class="tags"></div>
+        <input type="text" id="roles-input" placeholder="e.g. business development manager — press Enter" />
+      </div>
+
+      <div class="field">
+        <label for="skills-input">Skills</label>
+        <div id="skills-tags" class="tags"></div>
+        <input type="text" id="skills-input" placeholder="Type a skill, press Enter" />
+      </div>
+
+      <div class="field">
+        <label for="tools-input">Tools &amp; tech</label>
+        <div id="tools-tags" class="tags"></div>
+        <input type="text" id="tools-input" placeholder="Type a tool, press Enter" />
+      </div>
+
+      <div class="field">
+        <label for="certifications-input">Certifications / frameworks</label>
+        <div id="certifications-tags" class="tags"></div>
+        <input type="text" id="certifications-input" placeholder="e.g. SOC 2, ISO 27001 — press Enter" />
+      </div>
+
+      <div class="field">
+        <label for="industries-input">Industries / domains</label>
+        <div id="industries-tags" class="tags"></div>
+        <input type="text" id="industries-input" placeholder="e.g. fintech, healthcare — press Enter" />
+      </div>
+
+      <div class="field">
+        <div class="row" style="gap:12px; align-items:flex-end;">
+          <div style="flex:1;">
+            <label for="seniority">Seniority</label>
+            <input type="text" id="seniority" placeholder="e.g. director" />
+          </div>
+          <div style="max-width:140px;">
+            <label for="years">Years</label>
+            <input type="number" id="years" min="0" max="60" placeholder="e.g. 3" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume -->
+    <section class="panel">
+      <h2>Resume</h2>
+      <p class="muted small" style="margin-top:0;">
+        Paste your full resume (or upload a .txt / .md). This is the main signal the
+        LLM judge uses — the richer it is, the better the verdicts.
+      </p>
+
+      <div class="field">
+        <div class="row" style="margin-bottom:6px;">
+          <label for="resume" style="margin:0;">Resume text</label>
+          <span class="spacer"></span>
+          <input type="file" id="resume-file" accept=".txt,.md,.markdown,.text,text/plain" style="display:none;" />
+          <button type="button" id="resume-upload-btn" class="secondary small">Upload .txt / .md</button>
+        </div>
+        <textarea id="resume" rows="10" placeholder="Paste your resume here, or copy it from your PDF/LinkedIn and paste."></textarea>
+        <div class="row" style="margin-top:4px;">
+          <span id="resume-count" class="muted small">0 characters</span>
+          <span class="spacer"></span>
+          <button type="button" id="resume-extract" class="secondary small">✨ Fill profile from résumé</button>
+          <button type="button" id="resume-clear" class="secondary small">Clear</button>
+        </div>
+        <p class="muted small" style="margin:6px 0 0;">
+          On the LLM tier this also runs automatically the first time you judge a job.
+        </p>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="panel">
+      <h2>Judge engine</h2>
+
+      <fieldset class="field">
+        <legend>Tier</legend>
+        <div class="radio-row">
+          <label><input type="radio" name="tier" value="keyword" /> Keyword (free, offline)</label>
+          <label><input type="radio" name="tier" value="llm-byok" /> LLM (your API key)</label>
+          <label class="muted"><input type="radio" name="tier" value="llm-hosted" disabled /> Hosted (coming soon)</label>
+        </div>
+      </fieldset>
+
+      <div id="key-block">
+        <div class="field">
+          <label for="provider">Provider</label>
+          <select id="provider">
+            <option value="openrouter">OpenRouter</option>
+            <option value="anthropic">Anthropic (direct)</option>
+            <option value="openai">OpenAI (direct)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="model">Model</label>
+          <input type="text" id="model" placeholder="e.g. anthropic/claude-3.5-sonnet (OpenRouter slug)" />
+          <p class="muted small" style="margin:4px 0 0;">No default — pick a model your provider/key supports.</p>
+        </div>
+
+        <div class="field">
+          <label for="apiKey">API key</label>
+          <input type="password" id="apiKey" placeholder="Paste your key" autocomplete="off" />
+          <p class="muted small" style="margin:4px 0 0;">Stored locally on this device, unencrypted. Used only by the background worker.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drafting voice -->
+    <section class="panel">
+      <h2>Drafting voice</h2>
+      <p class="muted small" style="margin-top:0;">
+        The default voice for every cover letter, why-fit, and recruiter DM. Edit it to taste,
+        or reset to the built-in default. Honesty (never inventing skills you don't have) and
+        output formatting are always enforced and not editable here.
+      </p>
+      <div class="field">
+        <div class="row" style="margin-bottom:6px;">
+          <label for="draft-voice" style="margin:0;">Voice &amp; tone</label>
+          <span class="spacer"></span>
+          <button type="button" id="draft-voice-reset" class="secondary small">Reset to default</button>
+        </div>
+        <textarea id="draft-voice" rows="12"></textarea>
+      </div>
+    </section>
+
+    <div class="save-bar row">
+      <span id="status" class="muted small"></span>
+      <span class="spacer"></span>
+      <button id="save">Save</button>
+    </div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

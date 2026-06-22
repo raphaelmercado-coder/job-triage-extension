@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Triage</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { width: 380px; padding: 12px; }
+    .stack > * + * { margin-top: 12px; }
+    header.row { margin-bottom: 12px; }
+    #source-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <header class="row">
+    <h1>Job Triage</h1>
+    <span class="spacer"></span>
+    <button id="open-options" class="secondary small">Profile</button>
+  </header>
+
+  <div id="no-profile" class="banner" style="display:none; margin-bottom:12px;">
+    No résumé or profile yet. Open <b>Profile</b> and paste your résumé (skills, tools, and years are optional).
+  </div>
+
+  <div class="stack">
+    <div class="panel">
+      <div class="row" style="margin-bottom:8px;">
+        <h2 style="margin:0;">Job</h2>
+        <span class="spacer"></span>
+        <span id="source-tag" class="muted"></span>
+      </div>
+      <div class="row" style="gap:6px; margin-bottom:8px;">
+        <input type="text" id="company" placeholder="Company (optional)" />
+        <input type="text" id="role" placeholder="Role (optional)" />
+      </div>
+      <textarea id="job-text" placeholder="Job description — auto-filled from the page, or paste here. ⌘/Ctrl+Enter to judge."></textarea>
+      <div class="row" style="margin-top:8px;">
+        <button id="reload-page" class="secondary small">Pull from page</button>
+        <span class="spacer"></span>
+        <button id="judge-btn">Judge this job</button>
+      </div>
+    </div>
+
+    <div id="verdict-slot"></div>
+
+    <div class="panel">
+      <div class="row" style="margin-bottom:8px;">
+        <h2 style="margin:0;">Judged</h2>
+        <span class="spacer"></span>
+        <button id="copy-csv" class="icon-btn" title="Copy as CSV" aria-label="Copy as CSV">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        </button>
+        <button id="download-csv" class="icon-btn" title="Download CSV" aria-label="Download CSV">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </button>
+        <button id="clear-judged" class="icon-btn" title="Clear list" aria-label="Clear list">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+        </button>
+      </div>
+      <div id="judged-slot"><p class="muted small">Nothing judged yet.</p></div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

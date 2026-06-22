@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Job Triage",
+  "version": "0.2.0",
+  "description": "Resume-aware APPLY / MAYBE / SKIP triage on any job page.",
+  "permissions": ["storage", "activeTab", "scripting", "downloads"],
+  "host_permissions": ["<all_urls>", "https://openrouter.ai/*"],
+  "background": { "service_worker": "src/background/service-worker.js", "type": "module" },
+  "action": { "default_popup": "src/ui/popup.html" },
+  "options_page": "src/ui/options.html",
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["src/content/extractors.js", "src/content/content.js"], "run_at": "document_idle" }
+  ],
+  "icons": { "16": "assets/icons/16.png", "48": "assets/icons/48.png", "128": "assets/icons/128.png" }
+}
