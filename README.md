@@ -9,6 +9,40 @@ résumé-aware verdicts and the drafting features.
 
 ---
 
+## How it works
+
+One pluggable judge behind a single contract — `judge(profile, job, settings)` —
+with a deterministic scam gate the model can't override, and the API key isolated
+in the background worker.
+
+```mermaid
+flowchart TD
+    JOB[Job posting page] -->|reads text on request| CS[Content script extractors]
+    CS --> POP[Popup]
+    OPT[Options: resume, profile, key, voice] --> ST[(chrome.storage local)]
+    ST --> POP
+
+    POP -->|profile + job| RT{Judge router}
+    RT -->|tier: keyword| KW[Keyword judge - offline, free, default]
+    RT -->|tier: llm-byok| LL[LLM judge]
+    LL -->|message| SW[Service worker - holds the API key]
+    SW -->|OpenAI-compatible + cache| OR[(OpenRouter)]
+
+    KW --> GATE[Scam gate - deterministic, router-level]
+    LL --> GATE
+    GATE --> V[Verdict: APPLY / MAYBE / SKIP]
+
+    V -->|APPLY or MAYBE| DR[Draft buttons: cover letter, why-fit, DM]
+    DR -->|message| SW
+```
+
+- **Keyword tier** runs fully offline and is the always-on fallback.
+- **LLM tier** sends the résumé + job to your model via the worker; the résumé is
+  cached as a stable prefix so repeat judgments are cheap.
+- The **scam gate** forces SKIP on pay-to-apply / fee signals regardless of fit.
+
+---
+
 ## Install (beta — load unpacked)
 
 1. Download and **unzip** the `job-triage-vX.Y.Z.zip` somewhere permanent
